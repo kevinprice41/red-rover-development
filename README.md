@@ -1,42 +1,31 @@
 # Red Rover development
 
-Cursor skills for Red Rover development.
+Design, plan and review Red Rover changes with Cursor, Codex or Claude Code. The three clients use the same [standards](standards/README.md) and [skill files](.cursor/skills/).
 
-Start with the [how-to guide](HOWTO.md).
+## Install
 
-## Standards
-
-The development standards are listed in [`standards/README.md`](standards/README.md).
-
-## Skills and commands
-
-| Name | Kind | Path |
-| --- | --- | --- |
-| `technical-design` | Skill | [`.cursor/skills/design/technical-design/SKILL.md`](.cursor/skills/design/technical-design/SKILL.md) |
-| `start-technical-design` | Command | [`.cursor/commands/start-technical-design.md`](.cursor/commands/start-technical-design.md) |
-| `implementation` | Skill | [`.cursor/skills/implementation/implementation/SKILL.md`](.cursor/skills/implementation/implementation/SKILL.md) |
-| `plan-implementation` | Command | [`.cursor/commands/plan-implementation.md`](.cursor/commands/plan-implementation.md) |
-| `grill-implementation` | Skill | [`.cursor/skills/implementation/grill-implementation/SKILL.md`](.cursor/skills/implementation/grill-implementation/SKILL.md) |
-| `grill-implementation` | Command | [`.cursor/commands/grill-implementation.md`](.cursor/commands/grill-implementation.md) |
-
-## Setup
-
-Clone this repository, then run:
+From a permanent checkout on macOS or Linux, with Bash and Python 3.9+ available as `python3`, select a client. Omit `--host` for the original Cursor setup.
 
 ```bash
-./scripts/setup.sh
+./scripts/setup.sh --host codex
+./scripts/setup.sh --host claude
+./scripts/setup.sh --host cursor
 ```
 
-That links `.cursor/skills` to `~/.cursor/skills/red-rover` and links each file in `.cursor/commands` into `~/.cursor/commands`.
-
-Remove the local install with:
+For all three clients, use the following commands to install, check or remove this checkout’s links.
 
 ```bash
-./scripts/uninstall.sh
+./scripts/setup.sh --host all
+./scripts/setup.sh --host all --check
+./scripts/uninstall.sh --host all
 ```
 
-Check the install with:
+## Use in a product repository
 
-```bash
-./scripts/setup.sh --check
-```
+| Task | Cursor command | Codex skill | Claude Code skill |
+| --- | --- | --- | --- |
+| [Design](.cursor/skills/red-rover-design/SKILL.md) | `/start-technical-design` | `$red-rover-design` | `/red-rover-design` |
+| [Plan](.cursor/skills/red-rover-plan/SKILL.md) | `/plan-implementation` | `$red-rover-plan` | `/red-rover-plan` |
+| [Review](.cursor/skills/red-rover-grill/SKILL.md) | `/grill-implementation` | `$red-rover-grill` | `/red-rover-grill` |
+
+See the [walkthrough and troubleshooting guide](HOWTO.md) and [installer behavior and tests](.docs/implementation/README.md).
