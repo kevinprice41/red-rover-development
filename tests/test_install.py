@@ -17,6 +17,7 @@ NAMES = {
     "red-rover-grill",
     "red-rover-docs",
     "red-rover-pr",
+    "red-rover-fix-bug",
 }
 COMMANDS = (
     ("start-technical-design", "design"),
@@ -26,6 +27,7 @@ COMMANDS = (
     ("grill-implementation", "grill"),
     ("update-implementation-docs", "docs"),
     ("create-pull-request", "pr"),
+    ("fix-bug", "fix-bug"),
 )
 
 
@@ -59,7 +61,7 @@ class Installer(unittest.TestCase):
         self.run_script("--check", success=False)
         self.assertEqual(list(self.home.iterdir()), [])
         self.run_script()
-        self.assertEqual(len(self.links()), 8)
+        self.assertEqual(len(self.links()), 9)
         self.assertTrue((self.home / ".cursor/skills/red-rover").samefile(self.skills))
         for command, name in COMMANDS:
             self.assertIn("red-rover-" + name, (self.commands / (command + ".md")).read_text())
@@ -89,9 +91,9 @@ class Installer(unittest.TestCase):
         for _ in range(2):
             self.run_script("--host", "all")
             self.run_script("--host", "all", "--check")
-            self.assertEqual(len(self.links()), 22)
+            self.assertEqual(len(self.links()), 25)
         self.run_script("--host", "codex", action="uninstall")
-        self.assertEqual(len(self.links()), 15)
+        self.assertEqual(len(self.links()), 17)
         for _ in range(2):
             self.run_script("--host", "all", action="uninstall")
             self.assertFalse(self.links())
@@ -135,7 +137,7 @@ class Installer(unittest.TestCase):
 
     def test_missing_new_skill_blocks_install(self):
         for name in ("red-rover-grill-design", "red-rover-implement",
-                     "red-rover-docs", "red-rover-pr"):
+                     "red-rover-docs", "red-rover-pr", "red-rover-fix-bug"):
             skill = self.skills / name
             backup = self.repo / (name + ".bak")
             skill.rename(backup)
