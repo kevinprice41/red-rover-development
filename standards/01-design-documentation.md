@@ -8,11 +8,11 @@ Design documentation must exist.
 
 Produce the technical design documentation first.
 
-The required output of technical design is the documentation stored at `.docs/tech-design/<sequence>/`. That documentation is the artifact the user reviews.
+The required output of technical design is the documentation stored at `.docs/tech-design/<sequence>/`. That documentation is the artifact `grill-technical-design` reviews.
 
-A conversation, outline, or implementation plan is not the technical design. Do not produce an implementation plan, and do not implement, until that documentation exists.
+A conversation, outline, or implementation plan is not the technical design. Do not produce an implementation plan, and do not implement, until that documentation exists and the grill has marked the enhancement `accepted`.
 
-After the technical design documentation exists, `plan-implementation` produces a plan that executes that documentation.
+After the technical design is accepted, `plan-implementation` produces a plan that executes that documentation.
 
 ## Versioning
 
@@ -96,3 +96,5 @@ Command: `start-technical-design`
 The skill also talks about reviewing the existing implementation source code and code implementation documents to get an understanding of the current solution before producing the design.
 
 Skill: `red-rover-design`
+
+After the documentation exists, `grill-technical-design` reviews it. Follow [06-grill-design.md](06-grill-design.md).

@@ -1,6 +1,6 @@
 # How to use Red Rover development
 
-This repository holds the shared skills, Cursor commands, and standards for Red Rover development. Use it to design, implement, grill, document, and open a pull request in a consistent way.
+This repository holds the shared skills, Cursor commands, and standards for Red Rover development. Use it to design, grill the design, plan, implement, grill the implementation, document, and open a pull request in a consistent way.
 
 The standards are the source of truth. The skills and commands tell each assistant how to follow those standards.
 
@@ -27,7 +27,7 @@ These paths are visible across projects. Some clients also read other clients’
 
 ### Upgrades and troubleshooting
 
-- Existing Cursor users can keep their command names. Direct skill invocations now use the names in the table below. Rerun setup for the installed hosts after pulling, especially when a command or skill changes name.
+- Existing Cursor users can keep `/start-technical-design`, `/plan-implementation`, and `/grill-implementation`. Direct skill invocations use the names in the table below. Rerun setup for the installed hosts after pulling, especially when a command or skill changes name.
 - Run `./scripts/setup.sh --host all --check` if you installed all three. The check reports missing, conflicting and retired links without writing. Use the specific host if you only installed one.
 - Resolve conflicts by inspecting the reported path. If another checkout owns it, uninstall from that checkout first. Keep unrelated files. Uninstall before moving or deleting a checkout.
 - Restart the client or reload Cursor if discovery is stale. The check validates files and links. It cannot confirm that a client has loaded them.
@@ -36,8 +36,8 @@ These paths are visible across projects. Some clients also read other clients’
 
 | Path | Purpose |
 | --- | --- |
-| [`standards/`](standards/) | The five development standards |
-| [`.cursor/skills/`](.cursor/skills/) | Shared skills each assistant follows during design, implementation, and grill |
+| [`standards/`](standards/) | The six development standards |
+| [`.cursor/skills/`](.cursor/skills/) | Shared skills each assistant follows during design, grill, plan, implementation, documentation, and pull request |
 | [`.cursor/commands/`](.cursor/commands/) | Commands that start those workflows |
 | [`scripts/setup.sh`](scripts/setup.sh) | Local install |
 | [`scripts/uninstall.sh`](scripts/uninstall.sh) | Local uninstall |
@@ -49,14 +49,19 @@ These paths are visible across projects. Some clients also read other clients’
 3. [Implementation should create a consistent pull request](standards/03-consistent-pull-request.md)
 4. [Grill implementation to make sure it aligns with the design](standards/04-grill-implementation.md)
 5. [Implementation documentation should exist to represent the current state of the repository](standards/05-implementation-documentation.md)
+6. [Grill the technical design before planning](standards/06-grill-design.md)
 
 ### Commands and skills
 
 | Task | Cursor command | Codex skill | Claude Code skill |
 | --- | --- | --- | --- |
 | [Design](.cursor/skills/red-rover-design/SKILL.md) | `/start-technical-design` | `$red-rover-design` | `/red-rover-design` |
+| [Grill design](.cursor/skills/red-rover-grill-design/SKILL.md) | `/grill-technical-design` | `$red-rover-grill-design` | `/red-rover-grill-design` |
 | [Plan](.cursor/skills/red-rover-plan/SKILL.md) | `/plan-implementation` | `$red-rover-plan` | `/red-rover-plan` |
-| [Review](.cursor/skills/red-rover-grill/SKILL.md) | `/grill-implementation` | `$red-rover-grill` | `/red-rover-grill` |
+| [Implement](.cursor/skills/red-rover-implement/SKILL.md) | `/implement-from-design` | `$red-rover-implement` | `/red-rover-implement` |
+| [Grill implementation](.cursor/skills/red-rover-grill/SKILL.md) | `/grill-implementation` | `$red-rover-grill` | `/red-rover-grill` |
+| [Implementation docs](.cursor/skills/red-rover-docs/SKILL.md) | `/update-implementation-docs` | `$red-rover-docs` | `/red-rover-docs` |
+| [Pull request](.cursor/skills/red-rover-pr/SKILL.md) | `/create-pull-request` | `$red-rover-pr` | `/red-rover-pr` |
 
 The examples below use Cursor commands. Substitute the corresponding Codex or Claude Code invocation from the table.
 
@@ -65,20 +70,21 @@ The examples below use Cursor commands. Substitute the corresponding Codex or Cl
 Use this order:
 
 1. Produce the technical design documentation.
-2. Plan the implementation from that documentation.
-3. Implement by following the design and the plan.
-4. Grill the implementation.
-5. After confirmation, fix recommended changes.
-6. Update implementation documentation.
-7. Create the pull request.
+2. Grill the technical design.
+3. Plan the implementation from that documentation.
+4. Implement by following the design and the plan.
+5. Grill the implementation.
+6. After confirmation, fix recommended changes.
+7. Update implementation documentation.
+8. Create the pull request.
 
-The first product of technical design is the documentation in `.docs/tech-design/<sequence>/`, recorded in the repository enhancement history. Review that documentation before planning implementation.
+The first product of technical design is the documentation in `.docs/tech-design/<sequence>/`, recorded in the repository enhancement history with status `review`. Grill that documentation before planning implementation. Planning starts after the enhancement is `accepted`.
 
 The implementation plan executes the technical design documentation. A plan, outline, or conversation is not the design.
 
 Design documentation is iterative. Implementation documentation is the current state of the system.
 
-Do grill first, then implementation docs, and then the pull request.
+Do implementation grill first, then implementation docs, and then the pull request.
 
 ## 4. Start a technical design
 
@@ -137,9 +143,21 @@ Example:
 .docs/tech-design/002/
 ```
 
-## 5. Plan and implement
+## 5. Grill the technical design
 
-After the technical design documentation exists at `.docs/tech-design/<sequence>/`, run:
+After the technical design documentation exists with status `review`, run:
+
+```text
+/grill-technical-design
+```
+
+This is a design review to ensure the technical design meets the requirements and fits the current solution.
+
+The grill uses the same rounds as the implementation grill. After confirmation, the assistant revises the design documentation and marks the enhancement `accepted`.
+
+## 6. Plan implementation
+
+After the technical design is `accepted`, run:
 
 ```text
 /plan-implementation
@@ -147,7 +165,17 @@ After the technical design documentation exists at `.docs/tech-design/<sequence>
 
 The assistant produces a plan from the technical design documentation. That plan is the execution of the design. The design should already contain the code, prior documents, and artifacts needed for the implementation.
 
-Then implement by following that plan and the design.
+The assistant returns the plan and stops before editing files.
+
+## 7. Implement
+
+After the plan exists, run:
+
+```text
+/implement-from-design
+```
+
+Implement by following that plan and the design.
 
 During implementation:
 
@@ -169,7 +197,7 @@ tech-design/001
 
 `sequence` matches the technical design enhancement being implemented. One branch maps to one enhancement.
 
-## 6. Grill the implementation
+## 8. Grill the implementation
 
 After implementation, run:
 
@@ -206,12 +234,18 @@ The grill also checks, if applicable, that the design and implementation include
 1. The assistant recommends the changes.
 2. Confirm the recommendations.
 3. The assistant fixes those changes.
-4. The assistant updates `.docs/implementation/`.
-5. With your authorization, the assistant creates the pull request.
+4. Run `/update-implementation-docs`.
+5. Run `/create-pull-request`.
 
-## 7. Implementation documentation
+## 9. Implementation documentation
 
-After grill and confirmed fixes, create or update:
+After implementation grill and confirmed fixes, run:
+
+```text
+/update-implementation-docs
+```
+
+This creates or updates:
 
 ```text
 .docs/implementation/
@@ -223,19 +257,23 @@ This documentation is the current state of the system. It should contain:
 - How the application works from a technical perspective
 - The same type of diagrams and flows as the design, based on the current or latest state of the application
 
-## 8. Pull request
+## 10. Pull request
 
-Create the pull request after grill and after the implementation documentation.
+After implementation grill and after the implementation documentation, run:
+
+```text
+/create-pull-request
+```
 
 The pull request should contain:
 
 - A logical description of what changed
-- The results of the grill
+- The results of the implementation grill
 - A reference to the design docs, including `sequence`, `date`, and `title`
 
 Use branch name `tech-design/<sequence>`.
 
-## 9. Where work happens
+## 11. Where work happens
 
 Run the commands in the repository being designed or implemented. The technical design is stored in that repository at `.docs/tech-design/<sequence>/`, with repository history at `.docs/tech-design/README.md`. The current-state documentation is stored in that repository at `.docs/implementation/`.
 

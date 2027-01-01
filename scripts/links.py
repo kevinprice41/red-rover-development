@@ -10,7 +10,15 @@ ROOT = Path(__file__).resolve().parents[1]
 SKILLS = ROOT / ".cursor/skills"
 COMMANDS = ROOT / ".cursor/commands"
 HOSTS = ("cursor", "codex", "claude")
-REQUIRED = {"red-rover-design", "red-rover-plan", "red-rover-grill"}
+REQUIRED = {
+    "red-rover-design",
+    "red-rover-grill-design",
+    "red-rover-plan",
+    "red-rover-implement",
+    "red-rover-grill",
+    "red-rover-docs",
+    "red-rover-pr",
+}
 
 
 def sources():
