@@ -4,6 +4,12 @@ Walk this process with the user so the technical design can include the required
 
 Ask the user for the requirements artifacts as part of the initial interaction. They could be links or knowledge from the user.
 
-Follow the `technical-design` skill and [standards/01-design-documentation.md](../../standards/01-design-documentation.md).
+Follow the `red-rover-design` skill and its linked standards.
 
-Store the technical design output in `.docs/tech-design/<design-id>/v<n>/`.
+Produce the technical design documentation first. Store it in `.docs/tech-design/<sequence>/`.
+
+Assign the next sequence number. Record sequence, date, title, and status in the enhancement `README.md` and in the repository history at `.docs/tech-design/README.md`.
+
+That documentation is the required output of this command. Do not produce an implementation plan, and do not implement, until the documentation exists for review.
+
+After the documentation exists, `plan-implementation` produces a plan that executes it.

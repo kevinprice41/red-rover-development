@@ -1,44 +1,43 @@
 # How to use Red Rover development
 
-This repository holds the Cursor skills, commands, and standards for Red Rover development. Use it to design, implement, grill, document, and open a pull request in a consistent way.
+This repository holds the shared skills, Cursor commands, and standards for Red Rover development. Use it to design, implement, grill, document, and open a pull request in a consistent way.
 
-The standards are the source of truth. The skills and commands tell Cursor how to follow those standards.
+The standards are the source of truth. The skills and commands tell each assistant how to follow those standards.
 
 ## 1. Install
 
-Clone this repository, then run:
+Run the installer from a checkout you intend to keep. It uses Bash, Python 3.9+ and symbolic links. No Python packages or client credentials are required.
+
+Use the same host selector for setup, verification and removal. Choose `cursor` (the default), `codex`, `claude` or `all`. For example, to add Codex while keeping Cursor installed, run:
 
 ```bash
-./scripts/setup.sh
+./scripts/setup.sh --host codex
+./scripts/setup.sh --host codex --check
 ```
 
-That does two things:
+To remove just those links, run `./scripts/uninstall.sh --host codex`.
 
-- Links `.cursor/skills` to `~/.cursor/skills/red-rover`
-- Links each file in `.cursor/commands` into `~/.cursor/commands`
+| Target | Personal location |
+| --- | --- |
+| [Cursor](https://cursor.com/docs/context/skills) | `~/.cursor/skills/red-rover` and individual aliases under `~/.cursor/commands/` |
+| [Codex](https://developers.openai.com/codex/skills/) | `~/.agents/skills/red-rover-*` |
+| [Claude Code](https://code.claude.com/docs/en/skills) | `~/.claude/skills/red-rover-*` |
 
-Check the install:
+These paths are visible across projects. Some clients also read other clients’ skill directories. Host selection controls where the installer writes links. It does not isolate the clients.
 
-```bash
-./scripts/setup.sh --check
-```
+### Upgrades and troubleshooting
 
-Remove the local install:
-
-```bash
-./scripts/uninstall.sh
-```
-
-Re-run `./scripts/setup.sh` after pulling changes. The links point at this checkout, so a pull updates the installed skills and commands.
-
-If a command or skill does not appear in Cursor, reload the window.
+- Existing Cursor users can keep their command names. Direct skill invocations now use the names in the table below. Rerun setup for the installed hosts after pulling, especially when a command or skill changes name.
+- Run `./scripts/setup.sh --host all --check` if you installed all three. The check reports missing, conflicting and retired links without writing. Use the specific host if you only installed one.
+- Resolve conflicts by inspecting the reported path. If another checkout owns it, uninstall from that checkout first. Keep unrelated files. Uninstall before moving or deleting a checkout.
+- Restart the client or reload Cursor if discovery is stale. The check validates files and links. It cannot confirm that a client has loaded them.
 
 ## 2. What is in this repository
 
 | Path | Purpose |
 | --- | --- |
 | [`standards/`](standards/) | The five development standards |
-| [`.cursor/skills/`](.cursor/skills/) | Skills Cursor follows during design, implementation, and grill |
+| [`.cursor/skills/`](.cursor/skills/) | Shared skills each assistant follows during design, implementation, and grill |
 | [`.cursor/commands/`](.cursor/commands/) | Commands that start those workflows |
 | [`scripts/setup.sh`](scripts/setup.sh) | Local install |
 | [`scripts/uninstall.sh`](scripts/uninstall.sh) | Local uninstall |
@@ -53,23 +52,29 @@ If a command or skill does not appear in Cursor, reload the window.
 
 ### Commands and skills
 
-| Start with | Skill Cursor follows | Use it to |
-| --- | --- | --- |
-| `/start-technical-design` | `technical-design` | Produce a versioned technical design |
-| `/plan-implementation` | `implementation` | Produce a plan from the technical design |
-| `/grill-implementation` | `grill-implementation` | Review the implementation against the requirements and design |
+| Task | Cursor command | Codex skill | Claude Code skill |
+| --- | --- | --- | --- |
+| [Design](.cursor/skills/red-rover-design/SKILL.md) | `/start-technical-design` | `$red-rover-design` | `/red-rover-design` |
+| [Plan](.cursor/skills/red-rover-plan/SKILL.md) | `/plan-implementation` | `$red-rover-plan` | `/red-rover-plan` |
+| [Review](.cursor/skills/red-rover-grill/SKILL.md) | `/grill-implementation` | `$red-rover-grill` | `/red-rover-grill` |
+
+The examples below use Cursor commands. Substitute the corresponding Codex or Claude Code invocation from the table.
 
 ## 3. Development flow
 
 Use this order:
 
-1. Start a technical design.
-2. Plan the implementation from that design.
-3. Implement by following the design.
+1. Produce the technical design documentation.
+2. Plan the implementation from that documentation.
+3. Implement by following the design and the plan.
 4. Grill the implementation.
 5. After confirmation, fix recommended changes.
 6. Update implementation documentation.
 7. Create the pull request.
+
+The first product of technical design is the documentation in `.docs/tech-design/<sequence>/`, recorded in the repository enhancement history. Review that documentation before planning implementation.
+
+The implementation plan executes the technical design documentation. A plan, outline, or conversation is not the design.
 
 Design documentation is iterative. Implementation documentation is the current state of the system.
 
@@ -83,13 +88,13 @@ In the repository being designed, run:
 /start-technical-design
 ```
 
-Cursor will walk the design process with you.
+The assistant will walk the design process with you, then write the technical design documentation.
 
 ### Provide requirements
 
 The location of requirements artifacts is not known in advance. At the start of the technical design, provide them as links or as knowledge.
 
-Cursor will also review the existing implementation source code and implementation documents before producing the design.
+The assistant will also review the existing implementation source code and implementation documents before producing the design.
 
 ### What the technical design must contain
 
@@ -109,33 +114,40 @@ The standard does not name a required language.
 ### Where the design is stored
 
 ```text
-.docs/tech-design/<design-id>/v<n>/
+.docs/tech-design/
+  README.md
+  001/
+    README.md
+    design.md
+  002/
 ```
 
-- `design-id` is a stable slug for one design subject. Related designs stay under that id.
-- `v<n>` is an integer version. The first design is `v1`. A later revision is `v2`, `v3`, and so on.
-- A published version is not overwritten.
+- `sequence` is a zero-padded integer: `001`, `002`, `003`. It is the lasting identity of the enhancement and the order of application changes in the repository.
+- A published enhancement is not overwritten. A later change takes the next sequence number.
+- Each enhancement records `sequence`, `date`, `title`, `baseline`, `status`, `supersedes` when it replaces an earlier enhancement, and references to the requirements artifacts.
+- Date is recorded. Date does not replace sequence as the order key.
+- Title is the human name of the change. Title is not the folder identity.
+- `.docs/tech-design/README.md` is the repository enhancement history.
 
 Example:
 
 ```text
-.docs/tech-design/document-write-path/v1/
-.docs/tech-design/document-write-path/v2/
+.docs/tech-design/README.md
+.docs/tech-design/001/
+.docs/tech-design/002/
 ```
-
-Each version records `design-id`, `version`, `supersedes` when it replaces an earlier version, and references to the requirements artifacts.
 
 ## 5. Plan and implement
 
-After the technical design exists, run:
+After the technical design documentation exists at `.docs/tech-design/<sequence>/`, run:
 
 ```text
 /plan-implementation
 ```
 
-Cursor produces a plan from the technical design. The design should already contain the code, prior documents, and artifacts needed for the implementation.
+The assistant produces a plan from the technical design documentation. That plan is the execution of the design. The design should already contain the code, prior documents, and artifacts needed for the implementation.
 
-Then implement by following that design.
+Then implement by following that plan and the design.
 
 During implementation:
 
@@ -146,16 +158,16 @@ During implementation:
 Use this branch name:
 
 ```text
-<design-id>/v<n>
+tech-design/<sequence>
 ```
 
 Example:
 
 ```text
-document-write-path/v1
+tech-design/001
 ```
 
-`design-id` and `v<n>` match the technical design being implemented. One branch maps to one design version.
+`sequence` matches the technical design enhancement being implemented. One branch maps to one enhancement.
 
 ## 6. Grill the implementation
 
@@ -169,15 +181,15 @@ This is a code review to ensure the implementation meets the requirements and al
 
 ### How the grill works
 
-Cursor interviews in rounds until there is a shared understanding.
+The assistant interviews in rounds until there is a shared understanding.
 
 - It maps the review as a decision tree.
 - Each round asks every question that can be asked now.
 - Each question is numbered and includes a recommended answer.
 - Answer `yes` to accept the recommendation.
-- Cursor looks up facts from the implementation, requirements, technical design, and tests.
+- The assistant looks up facts from the implementation, requirements, technical design, and tests.
 - Decisions stay with you.
-- Cursor does not act until you confirm a shared understanding.
+- The assistant does not act until you confirm a shared understanding.
 
 Example reply:
 
@@ -191,11 +203,11 @@ The grill also checks, if applicable, that the design and implementation include
 
 ### After the grill
 
-1. Cursor recommends the changes.
+1. The assistant recommends the changes.
 2. Confirm the recommendations.
-3. Cursor fixes those changes.
-4. Cursor updates `.docs/implementation/`.
-5. Cursor creates the pull request.
+3. The assistant fixes those changes.
+4. The assistant updates `.docs/implementation/`.
+5. With your authorization, the assistant creates the pull request.
 
 ## 7. Implementation documentation
 
@@ -219,12 +231,12 @@ The pull request should contain:
 
 - A logical description of what changed
 - The results of the grill
-- A reference to the design docs
+- A reference to the design docs, including `sequence`, `date`, and `title`
 
-Use branch name `<design-id>/v<n>`.
+Use branch name `tech-design/<sequence>`.
 
 ## 9. Where work happens
 
-Run the commands in the repository being designed or implemented. The technical design is stored in that repository at `.docs/tech-design/<design-id>/v<n>/`. The current-state documentation is stored in that repository at `.docs/implementation/`.
+Run the commands in the repository being designed or implemented. The technical design is stored in that repository at `.docs/tech-design/<sequence>/`, with repository history at `.docs/tech-design/README.md`. The current-state documentation is stored in that repository at `.docs/implementation/`.
 
 This `red-rover-development` repository holds the standards, skills, and commands. It is not the place for product implementation.

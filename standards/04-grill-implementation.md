@@ -10,7 +10,7 @@ Have a code review to ensure the implementation meets the requirements.
 
 Command: `grill-implementation`
 
-Skill: `grill-implementation`
+Skill: `red-rover-grill`
 
 Follow the grill strategy of interviewing in rounds until there is a shared understanding:
 

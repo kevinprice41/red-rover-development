@@ -2,7 +2,7 @@
 
 Have a code review to ensure the implementation meets the requirements.
 
-Follow the `grill-implementation` skill and [standards/04-grill-implementation.md](../../standards/04-grill-implementation.md).
+Follow the `red-rover-grill` skill and its linked standards.
 
 Once the grill is completed, recommend the changes. After confirmation, fix those changes.
 

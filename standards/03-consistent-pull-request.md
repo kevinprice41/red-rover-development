@@ -12,16 +12,15 @@ The pull request should contain:
 
 - A logical description of what changed.
 - The results of the grill.
-- A reference to the design docs.
+- A reference to the design docs, including `sequence`, `date`, and `title`.
 
 Create the pull request after grill and after the implementation documentation.
 
 Use this branch name so branches stay consistent:
 
 ```text
-<design-id>/v<n>
+tech-design/<sequence>
 ```
 
-- `design-id` is the same stable slug used in `.docs/tech-design/<design-id>/v<n>/`.
-- `v<n>` is the technical design version being implemented.
-- One branch maps to one design version.
+- `sequence` is the same zero-padded enhancement number used in `.docs/tech-design/<sequence>/`.
+- One branch maps to one enhancement.

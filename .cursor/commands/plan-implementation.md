@@ -1,7 +1,11 @@
 # Plan implementation
 
-Produce a plan off of the technical design.
+Produce a plan off of the technical design documentation.
+
+Run this command only after that documentation exists at `.docs/tech-design/<sequence>/`, and after the repository enhancement history records that sequence.
+
+The plan is the execution of the technical design documentation. Do not plan from a conversation, outline, or draft that has not been written as that documentation.
 
 The technical design should already contain references to code, prior documents, and artifacts needed for the implementation.
 
-Follow the `implementation` skill and [standards/02-follow-design-documentation.md](../../standards/02-follow-design-documentation.md).
+Follow the `red-rover-plan` skill and its linked standards.
