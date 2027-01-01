@@ -4,6 +4,8 @@ Design, plan, implement, and review Red Rover changes with Cursor, Codex or Clau
 
 Produce the technical design documentation first. Grill that design before planning. Then plan implementation from the accepted documentation. The plan executes the design. It does not replace it.
 
+The seven interactive commands are the default path. `/fix-bug` is the uninterrupted shortcut for a bug fix.
+
 Record each logical enhancement in repository sequence at `.docs/tech-design/<sequence>/`, with date, title, and status, so application changes stay ordered over time.
 
 ## Install
@@ -35,5 +37,6 @@ For all three clients, use the following commands to install, check or remove th
 | [Grill implementation](.cursor/skills/red-rover-grill/SKILL.md) | `/grill-implementation` | `$red-rover-grill` | `/red-rover-grill` |
 | [Implementation docs](.cursor/skills/red-rover-docs/SKILL.md) | `/update-implementation-docs` | `$red-rover-docs` | `/red-rover-docs` |
 | [Pull request](.cursor/skills/red-rover-pr/SKILL.md) | `/create-pull-request` | `$red-rover-pr` | `/red-rover-pr` |
+| [Bug fix](.cursor/skills/red-rover-fix-bug/SKILL.md) | `/fix-bug` | `$red-rover-fix-bug` | `/red-rover-fix-bug` |
 
 See the [walkthrough and troubleshooting guide](HOWTO.md) and [installer behavior and tests](.docs/implementation/README.md).

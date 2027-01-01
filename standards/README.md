@@ -12,6 +12,8 @@ Work in this order:
 6. Update implementation documentation.
 7. Create the pull request.
 
+The seven interactive commands are the default path. `/fix-bug` is the modified uninterrupted path for a bug fix. Follow [07-bug-fix-shortcut.md](07-bug-fix-shortcut.md).
+
 The implementation plan executes the technical design documentation. The plan is not a substitute for that documentation.
 
 Each repository records logical enhancements in sequence at `.docs/tech-design/<sequence>/`. Sequence orders the history. Date, title, and status are recorded on every enhancement.
@@ -22,3 +24,4 @@ Each repository records logical enhancements in sequence at `.docs/tech-design/<
 4. [Grill implementation to make sure it aligns with the design](04-grill-implementation.md)
 5. [Implementation documentation should exist to represent the current state of the repository](05-implementation-documentation.md)
 6. [Grill the technical design before planning](06-grill-design.md)
+7. [Bug-fix shortcut](07-bug-fix-shortcut.md)

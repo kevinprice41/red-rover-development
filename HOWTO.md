@@ -1,6 +1,6 @@
 # How to use Red Rover development
 
-This repository holds the shared skills, Cursor commands, and standards for Red Rover development. Use it to design, grill the design, plan, implement, grill the implementation, document, and open a pull request in a consistent way.
+This repository holds the shared skills, Cursor commands, and standards for Red Rover development. Use it to design, grill the design, plan, implement, grill the implementation, document, and open a pull request in a consistent way. `/fix-bug` is the uninterrupted shortcut for a bug fix.
 
 The standards are the source of truth. The skills and commands tell each assistant how to follow those standards.
 
@@ -36,7 +36,7 @@ These paths are visible across projects. Some clients also read other clients’
 
 | Path | Purpose |
 | --- | --- |
-| [`standards/`](standards/) | The six development standards |
+| [`standards/`](standards/) | The seven development standards |
 | [`.cursor/skills/`](.cursor/skills/) | Shared skills each assistant follows during design, grill, plan, implementation, documentation, and pull request |
 | [`.cursor/commands/`](.cursor/commands/) | Commands that start those workflows |
 | [`scripts/setup.sh`](scripts/setup.sh) | Local install |
@@ -50,6 +50,7 @@ These paths are visible across projects. Some clients also read other clients’
 4. [Grill implementation to make sure it aligns with the design](standards/04-grill-implementation.md)
 5. [Implementation documentation should exist to represent the current state of the repository](standards/05-implementation-documentation.md)
 6. [Grill the technical design before planning](standards/06-grill-design.md)
+7. [Bug-fix shortcut](standards/07-bug-fix-shortcut.md)
 
 ### Commands and skills
 
@@ -62,6 +63,7 @@ These paths are visible across projects. Some clients also read other clients’
 | [Grill implementation](.cursor/skills/red-rover-grill/SKILL.md) | `/grill-implementation` | `$red-rover-grill` | `/red-rover-grill` |
 | [Implementation docs](.cursor/skills/red-rover-docs/SKILL.md) | `/update-implementation-docs` | `$red-rover-docs` | `/red-rover-docs` |
 | [Pull request](.cursor/skills/red-rover-pr/SKILL.md) | `/create-pull-request` | `$red-rover-pr` | `/red-rover-pr` |
+| [Bug fix](.cursor/skills/red-rover-fix-bug/SKILL.md) | `/fix-bug` | `$red-rover-fix-bug` | `/red-rover-fix-bug` |
 
 The examples below use Cursor commands. Substitute the corresponding Codex or Claude Code invocation from the table.
 
@@ -85,6 +87,8 @@ The implementation plan executes the technical design documentation. A plan, out
 Design documentation is iterative. Implementation documentation is the current state of the system.
 
 Do implementation grill first, then implementation docs, and then the pull request.
+
+The seven interactive commands are the default path. For a bug fix, `/fix-bug` runs those steps on its own through the pull request. See [Bug-fix shortcut](#12-bug-fix-shortcut).
 
 ## 4. Start a technical design
 
@@ -273,7 +277,23 @@ The pull request should contain:
 
 Use branch name `tech-design/<sequence>`.
 
-## 11. Where work happens
+## 11. Bug-fix shortcut
+
+Use `/fix-bug` when the change restores intended behavior.
+
+```text
+/fix-bug
+```
+
+Provide the bug report: expected behavior, actual behavior, and reproduction.
+
+The command writes the next `.docs/tech-design/<sequence>/`, including the enhancement `README.md` and the repository history, self-grills the design, keeps the plan in the run, implements on `tech-design/<sequence>`, self-grills the implementation, updates `.docs/implementation/`, and creates the pull request. Self-grill answers are stored in `.docs/tech-design/<sequence>/grill.md`. Invoking `/fix-bug` authorizes creating the pull request.
+
+It stops and names the next interactive command when the request is not a bug fix, expected behavior is unclear, a grill question has no grounded recommendation, the fix needs a product decision, data-model change, or cross-repo contract change, or tests cannot show the bug or the fix.
+
+`/fix-bug` does not merge.
+
+## 12. Where work happens
 
 Run the commands in the repository being designed or implemented. The technical design is stored in that repository at `.docs/tech-design/<sequence>/`, with repository history at `.docs/tech-design/README.md`. The current-state documentation is stored in that repository at `.docs/implementation/`.
 

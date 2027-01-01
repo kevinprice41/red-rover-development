@@ -18,6 +18,7 @@ REQUIRED = {
     "red-rover-grill",
     "red-rover-docs",
     "red-rover-pr",
+    "red-rover-fix-bug",
 }
 
 
