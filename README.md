@@ -1,8 +1,8 @@
 # Red Rover development
 
-Design, plan and review Red Rover changes with Cursor, Codex or Claude Code. The three clients use the same [standards](standards/README.md) and [skill files](.cursor/skills/).
+Design, plan, implement, and review Red Rover changes with Cursor, Codex or Claude Code. The three clients use the same [standards](standards/README.md) and [skill files](.cursor/skills/).
 
-Produce the technical design documentation first. Then plan implementation from that documentation. The plan executes the design. It does not replace it.
+Produce the technical design documentation first. Grill that design before planning. Then plan implementation from the accepted documentation. The plan executes the design. It does not replace it.
 
 Record each logical enhancement in repository sequence at `.docs/tech-design/<sequence>/`, with date, title, and status, so application changes stay ordered over time.
 
@@ -29,7 +29,11 @@ For all three clients, use the following commands to install, check or remove th
 | Task | Cursor command | Codex skill | Claude Code skill |
 | --- | --- | --- | --- |
 | [Design](.cursor/skills/red-rover-design/SKILL.md) | `/start-technical-design` | `$red-rover-design` | `/red-rover-design` |
+| [Grill design](.cursor/skills/red-rover-grill-design/SKILL.md) | `/grill-technical-design` | `$red-rover-grill-design` | `/red-rover-grill-design` |
 | [Plan](.cursor/skills/red-rover-plan/SKILL.md) | `/plan-implementation` | `$red-rover-plan` | `/red-rover-plan` |
-| [Review](.cursor/skills/red-rover-grill/SKILL.md) | `/grill-implementation` | `$red-rover-grill` | `/red-rover-grill` |
+| [Implement](.cursor/skills/red-rover-implement/SKILL.md) | `/implement-from-design` | `$red-rover-implement` | `/red-rover-implement` |
+| [Grill implementation](.cursor/skills/red-rover-grill/SKILL.md) | `/grill-implementation` | `$red-rover-grill` | `/red-rover-grill` |
+| [Implementation docs](.cursor/skills/red-rover-docs/SKILL.md) | `/update-implementation-docs` | `$red-rover-docs` | `/red-rover-docs` |
+| [Pull request](.cursor/skills/red-rover-pr/SKILL.md) | `/create-pull-request` | `$red-rover-pr` | `/red-rover-pr` |
 
 See the [walkthrough and troubleshooting guide](HOWTO.md) and [installer behavior and tests](.docs/implementation/README.md).

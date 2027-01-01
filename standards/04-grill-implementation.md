@@ -26,4 +26,6 @@ Review the code and provide recommendations based on coding standards. Use an ap
 
 Once the grill command is completed, recommend the changes. After confirmation, fix those changes.
 
-Do grill first, then implementation docs, and then the pull request.
+Do implementation grill first, then implementation docs, and then the pull request.
+
+After the confirmed fixes, `update-implementation-docs` updates the current-state documentation.

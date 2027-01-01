@@ -1,6 +1,6 @@
 ---
 name: red-rover-design
-description: Produces Red Rover technical design documentation. Use when starting, writing, or reviewing a technical design, or when the user runs start-technical-design.
+description: Produces Red Rover technical design documentation. Use when starting or writing a technical design, or when the user runs start-technical-design.
 ---
 
 # Technical design
@@ -11,11 +11,11 @@ Follow [standards/01-design-documentation.md](references/01-design-documentation
 
 Produce the technical design documentation first.
 
-The required output is the documentation stored at `.docs/tech-design/<sequence>/`. Write that documentation for review.
+The required output is the documentation stored at `.docs/tech-design/<sequence>/`. Write that documentation for review, with status `review`.
 
-A conversation, outline, or implementation plan is not the technical design. Do not produce an implementation plan, and do not implement, until that documentation exists.
+A conversation, outline, or implementation plan is not the technical design. Do not produce an implementation plan, and do not implement, until that documentation exists and `grill-technical-design` has marked the enhancement `accepted`.
 
-After the documentation exists, `plan-implementation` produces a plan that executes it.
+After the documentation exists, `grill-technical-design` reviews it.
 
 ## Before producing the design
 

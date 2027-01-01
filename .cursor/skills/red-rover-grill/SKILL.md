@@ -51,8 +51,6 @@ Report findings with file references, checks run and gaps in verification. Once 
 
 After confirmation, fix those changes.
 
-Do grill first, then implementation docs, and then the pull request.
+Do implementation grill first, then implementation docs, and then the pull request.
 
-After the confirmed fixes, create or update `.docs/implementation/` as the current state of the system. Follow [standards/05-implementation-documentation.md](references/05-implementation-documentation.md).
-
-When authorized, create a proper comprehensive pull request. Follow [standards/03-consistent-pull-request.md](references/03-consistent-pull-request.md). Use branch name `tech-design/<sequence>`. The pull request should contain a logical description of what changed, the results of the grill, and a reference to the design docs.
+Do not update `.docs/implementation/` and do not create the pull request. After the confirmed fixes, `update-implementation-docs` updates the current-state documentation.

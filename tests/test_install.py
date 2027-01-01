@@ -9,7 +9,24 @@ import tempfile
 import unittest
 
 ROOT = Path(__file__).resolve().parents[1]
-NAMES = {"red-rover-design", "red-rover-plan", "red-rover-grill"}
+NAMES = {
+    "red-rover-design",
+    "red-rover-grill-design",
+    "red-rover-plan",
+    "red-rover-implement",
+    "red-rover-grill",
+    "red-rover-docs",
+    "red-rover-pr",
+}
+COMMANDS = (
+    ("start-technical-design", "design"),
+    ("grill-technical-design", "grill-design"),
+    ("plan-implementation", "plan"),
+    ("implement-from-design", "implement"),
+    ("grill-implementation", "grill"),
+    ("update-implementation-docs", "docs"),
+    ("create-pull-request", "pr"),
+)
 
 
 class Installer(unittest.TestCase):
@@ -42,11 +59,9 @@ class Installer(unittest.TestCase):
         self.run_script("--check", success=False)
         self.assertEqual(list(self.home.iterdir()), [])
         self.run_script()
-        self.assertEqual(len(self.links()), 4)
+        self.assertEqual(len(self.links()), 8)
         self.assertTrue((self.home / ".cursor/skills/red-rover").samefile(self.skills))
-        for command, name in (("start-technical-design", "design"),
-                              ("plan-implementation", "plan"),
-                              ("grill-implementation", "grill")):
+        for command, name in COMMANDS:
             self.assertIn("red-rover-" + name, (self.commands / (command + ".md")).read_text())
         before = self.links()
         self.run_script("--host", "all")
@@ -74,9 +89,9 @@ class Installer(unittest.TestCase):
         for _ in range(2):
             self.run_script("--host", "all")
             self.run_script("--host", "all", "--check")
-            self.assertEqual(len(self.links()), 10)
+            self.assertEqual(len(self.links()), 22)
         self.run_script("--host", "codex", action="uninstall")
-        self.assertEqual(len(self.links()), 7)
+        self.assertEqual(len(self.links()), 15)
         for _ in range(2):
             self.run_script("--host", "all", action="uninstall")
             self.assertFalse(self.links())
@@ -117,6 +132,16 @@ class Installer(unittest.TestCase):
         self.run_script("--check", "--host", "all", success=False)
         self.run_script("--host", "all", action="uninstall")
         self.assertFalse(self.links())
+
+    def test_missing_new_skill_blocks_install(self):
+        for name in ("red-rover-grill-design", "red-rover-implement",
+                     "red-rover-docs", "red-rover-pr"):
+            skill = self.skills / name
+            backup = self.repo / (name + ".bak")
+            skill.rename(backup)
+            self.run_script("--host", "all", success=False)
+            self.assertFalse(self.links())
+            backup.rename(skill)
 
     def test_missing_reference_blocks_install(self):
         (self.repo / "standards/01-design-documentation.md").unlink()
