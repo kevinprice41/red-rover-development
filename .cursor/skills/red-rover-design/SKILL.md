@@ -1,11 +1,11 @@
 ---
-name: technical-design
-description: Produces Red Rover technical design documentation. Use when starting, writing, or reviewing a technical design, or when the user runs start-technical-design.
+name: red-rover-design
+description: Create or revise a versioned Red Rover technical design from requirements and existing code.
 ---
 
 # Technical design
 
-Follow [standards/01-design-documentation.md](../../../../standards/01-design-documentation.md).
+Follow [standards/01-design-documentation.md](references/01-design-documentation.md).
 
 ## Before producing the design
 

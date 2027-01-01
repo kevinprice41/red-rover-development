@@ -1,15 +1,15 @@
 ---
-name: implementation
-description: Implements Red Rover changes from a technical design. Use when planning or carrying out implementation, following design documentation, or updating .docs/implementation current-state documentation.
+name: red-rover-plan
+description: Plan or implement a change from a Red Rover technical design. When asked to plan, stop after the plan.
 ---
 
 # Implementation
 
-Follow [standards/02-follow-design-documentation.md](../../../../standards/02-follow-design-documentation.md), [standards/03-consistent-pull-request.md](../../../../standards/03-consistent-pull-request.md), and [standards/05-implementation-documentation.md](../../../../standards/05-implementation-documentation.md).
+Follow [standards/02-follow-design-documentation.md](references/02-follow-design-documentation.md), [standards/03-consistent-pull-request.md](references/03-consistent-pull-request.md), and [standards/05-implementation-documentation.md](references/05-implementation-documentation.md).
 
 ## Plan
 
-Produce a plan off of the technical design.
+Identify the design ID and version. Map the planned edits and tests to the requirements. For a planning request, return the plan and stop before editing files.
 
 The technical design should already contain references to code, prior documents, and artifacts needed for the implementation.
 
@@ -29,4 +29,4 @@ Do grill first, then implementation docs, and then the pull request.
 
 After grill and confirmation, create or update the `.docs/implementation/` documentation that is a current state of the system.
 
-Then create a proper comprehensive pull request using branch name `<design-id>/v<n>`. The pull request should contain a logical description of what changed, the results of the grill, and a reference to the design docs.
+When authorized, create a pull request using branch name `<design-id>/v<n>`. The pull request should contain a logical description of what changed, the results of the grill, and a reference to the design docs.

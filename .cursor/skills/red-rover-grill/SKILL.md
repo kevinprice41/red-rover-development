@@ -1,11 +1,11 @@
 ---
-name: grill-implementation
-description: Grills a Red Rover implementation against the requirements and technical design. Use when reviewing whether implementation meets the requirements, aligns with the design, or when the user runs grill-implementation.
+name: red-rover-grill
+description: Review a Red Rover implementation against requirements and design through an interactive decision review.
 ---
 
 # Grill implementation
 
-Follow [standards/04-grill-implementation.md](../../../../standards/04-grill-implementation.md).
+Follow [standards/04-grill-implementation.md](references/04-grill-implementation.md).
 
 ## Review
 
@@ -47,12 +47,12 @@ The grill is done when the frontier is empty: every branch visited, every fact l
 
 ## After the grill
 
-Once the grill command is completed, recommend the changes.
+Report findings with file references, checks run and gaps in verification. Once the review is complete, recommend changes.
 
 After confirmation, fix those changes.
 
 Do grill first, then implementation docs, and then the pull request.
 
-After the confirmed fixes, create or update `.docs/implementation/` as the current state of the system. Follow [standards/05-implementation-documentation.md](../../../../standards/05-implementation-documentation.md).
+After the confirmed fixes, create or update `.docs/implementation/` as the current state of the system. Follow [standards/05-implementation-documentation.md](references/05-implementation-documentation.md).
 
-Then create a proper comprehensive pull request. Follow [standards/03-consistent-pull-request.md](../../../../standards/03-consistent-pull-request.md). Use branch name `<design-id>/v<n>`. The pull request should contain a logical description of what changed, the results of the grill, and a reference to the design docs.
+When authorized, create a pull request. Follow [standards/03-consistent-pull-request.md](references/03-consistent-pull-request.md). Use branch name `<design-id>/v<n>`. The pull request should contain a logical description of what changed, the results of the grill, and a reference to the design docs.
