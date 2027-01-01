@@ -2,6 +2,10 @@
 
 Design, plan and review Red Rover changes with Cursor, Codex or Claude Code. The three clients use the same [standards](standards/README.md) and [skill files](.cursor/skills/).
 
+Produce the technical design documentation first. Then plan implementation from that documentation. The plan executes the design. It does not replace it.
+
+Record each logical enhancement in repository sequence at `.docs/tech-design/<sequence>/`, with date, title, and status, so application changes stay ordered over time.
+
 ## Install
 
 From a permanent checkout on macOS or Linux, with Bash and Python 3.9+ available as `python3`, select a client. Omit `--host` for the original Cursor setup.

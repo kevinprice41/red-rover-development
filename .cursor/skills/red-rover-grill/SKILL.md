@@ -1,6 +1,6 @@
 ---
 name: red-rover-grill
-description: Review a Red Rover implementation against requirements and design through an interactive decision review.
+description: Grills a Red Rover implementation against the requirements and technical design. Use when reviewing whether implementation meets the requirements, aligns with the design, or when the user runs grill-implementation.
 ---
 
 # Grill implementation
@@ -55,4 +55,4 @@ Do grill first, then implementation docs, and then the pull request.
 
 After the confirmed fixes, create or update `.docs/implementation/` as the current state of the system. Follow [standards/05-implementation-documentation.md](references/05-implementation-documentation.md).
 
-When authorized, create a pull request. Follow [standards/03-consistent-pull-request.md](references/03-consistent-pull-request.md). Use branch name `<design-id>/v<n>`. The pull request should contain a logical description of what changed, the results of the grill, and a reference to the design docs.
+When authorized, create a proper comprehensive pull request. Follow [standards/03-consistent-pull-request.md](references/03-consistent-pull-request.md). Use branch name `tech-design/<sequence>`. The pull request should contain a logical description of what changed, the results of the grill, and a reference to the design docs.

@@ -1,17 +1,29 @@
 ---
 name: red-rover-design
-description: Create or revise a versioned Red Rover technical design from requirements and existing code.
+description: Produces Red Rover technical design documentation. Use when starting, writing, or reviewing a technical design, or when the user runs start-technical-design.
 ---
 
 # Technical design
 
 Follow [standards/01-design-documentation.md](references/01-design-documentation.md).
 
+## Order
+
+Produce the technical design documentation first.
+
+The required output is the documentation stored at `.docs/tech-design/<sequence>/`. Write that documentation for review.
+
+A conversation, outline, or implementation plan is not the technical design. Do not produce an implementation plan, and do not implement, until that documentation exists.
+
+After the documentation exists, `plan-implementation` produces a plan that executes it.
+
 ## Before producing the design
 
 Ask the user for the requirements artifacts as part of the initial interaction. They could be links or knowledge from the user.
 
 Review the existing implementation source code and code implementation documents to get an understanding of the current solution before producing the design.
+
+Read `.docs/tech-design/README.md` when it exists, so the new enhancement takes the next sequence number and continues the application change history.
 
 ## Design documentation
 
@@ -28,10 +40,12 @@ The technical design documentation should contain the following:
 - If applicable, creating or enhancing tests.
 - Appropriate linting and related checks for the code, without overkill. Review the code and provide recommendations based on coding standards. Do not name a required language.
 
-## Storage
+## Storage and versioning
 
-Store the technical design output in `.docs/tech-design/<design-id>/v<n>/`.
+Store the technical design output in `.docs/tech-design/<sequence>/`.
 
-- `design-id` is a stable slug for one design subject.
-- `v<n>` is an integer version. Do not overwrite a published version.
-- Record `design-id`, `version`, `supersedes` when replacing an earlier version, and references to the requirements artifacts that drove the design.
+- `sequence` is the next zero-padded integer in `.docs/tech-design/README.md`: `001`, `002`, `003`.
+- Do not use `v1`, `v2`, or a subject slug as the folder identity.
+- Do not overwrite a published enhancement. A later change takes the next sequence number.
+- Record `sequence`, `date`, `title`, `baseline`, `status`, `supersedes` when replacing an earlier enhancement, and references to the requirements artifacts that drove the design.
+- Update `.docs/tech-design/README.md` with the repository enhancement history.

@@ -64,13 +64,17 @@ The examples below use Cursor commands. Substitute the corresponding Codex or Cl
 
 Use this order:
 
-1. Start a technical design.
-2. Plan the implementation from that design.
-3. Implement by following the design.
+1. Produce the technical design documentation.
+2. Plan the implementation from that documentation.
+3. Implement by following the design and the plan.
 4. Grill the implementation.
 5. After confirmation, fix recommended changes.
 6. Update implementation documentation.
 7. Create the pull request.
+
+The first product of technical design is the documentation in `.docs/tech-design/<sequence>/`, recorded in the repository enhancement history. Review that documentation before planning implementation.
+
+The implementation plan executes the technical design documentation. A plan, outline, or conversation is not the design.
 
 Design documentation is iterative. Implementation documentation is the current state of the system.
 
@@ -84,7 +88,7 @@ In the repository being designed, run:
 /start-technical-design
 ```
 
-The assistant will walk the design process with you.
+The assistant will walk the design process with you, then write the technical design documentation.
 
 ### Provide requirements
 
@@ -110,33 +114,40 @@ The standard does not name a required language.
 ### Where the design is stored
 
 ```text
-.docs/tech-design/<design-id>/v<n>/
+.docs/tech-design/
+  README.md
+  001/
+    README.md
+    design.md
+  002/
 ```
 
-- `design-id` is a stable slug for one design subject. Related designs stay under that id.
-- `v<n>` is an integer version. The first design is `v1`. A later revision is `v2`, `v3`, and so on.
-- A published version is not overwritten.
+- `sequence` is a zero-padded integer: `001`, `002`, `003`. It is the lasting identity of the enhancement and the order of application changes in the repository.
+- A published enhancement is not overwritten. A later change takes the next sequence number.
+- Each enhancement records `sequence`, `date`, `title`, `baseline`, `status`, `supersedes` when it replaces an earlier enhancement, and references to the requirements artifacts.
+- Date is recorded. Date does not replace sequence as the order key.
+- Title is the human name of the change. Title is not the folder identity.
+- `.docs/tech-design/README.md` is the repository enhancement history.
 
 Example:
 
 ```text
-.docs/tech-design/document-write-path/v1/
-.docs/tech-design/document-write-path/v2/
+.docs/tech-design/README.md
+.docs/tech-design/001/
+.docs/tech-design/002/
 ```
-
-Each version records `design-id`, `version`, `supersedes` when it replaces an earlier version, and references to the requirements artifacts.
 
 ## 5. Plan and implement
 
-After the technical design exists, run:
+After the technical design documentation exists at `.docs/tech-design/<sequence>/`, run:
 
 ```text
 /plan-implementation
 ```
 
-The assistant produces a plan from the technical design. The design should already contain the code, prior documents, and artifacts needed for the implementation.
+The assistant produces a plan from the technical design documentation. That plan is the execution of the design. The design should already contain the code, prior documents, and artifacts needed for the implementation.
 
-Then implement by following that design.
+Then implement by following that plan and the design.
 
 During implementation:
 
@@ -147,16 +158,16 @@ During implementation:
 Use this branch name:
 
 ```text
-<design-id>/v<n>
+tech-design/<sequence>
 ```
 
 Example:
 
 ```text
-document-write-path/v1
+tech-design/001
 ```
 
-`design-id` and `v<n>` match the technical design being implemented. One branch maps to one design version.
+`sequence` matches the technical design enhancement being implemented. One branch maps to one enhancement.
 
 ## 6. Grill the implementation
 
@@ -220,12 +231,12 @@ The pull request should contain:
 
 - A logical description of what changed
 - The results of the grill
-- A reference to the design docs
+- A reference to the design docs, including `sequence`, `date`, and `title`
 
-Use branch name `<design-id>/v<n>`.
+Use branch name `tech-design/<sequence>`.
 
 ## 9. Where work happens
 
-Run the commands in the repository being designed or implemented. The technical design is stored in that repository at `.docs/tech-design/<design-id>/v<n>/`. The current-state documentation is stored in that repository at `.docs/implementation/`.
+Run the commands in the repository being designed or implemented. The technical design is stored in that repository at `.docs/tech-design/<sequence>/`, with repository history at `.docs/tech-design/README.md`. The current-state documentation is stored in that repository at `.docs/implementation/`.
 
 This `red-rover-development` repository holds the standards, skills, and commands. It is not the place for product implementation.
